@@ -1,4 +1,3 @@
-# Semantic-Web-Rdf4j
 # Semantic Web Project - RDF4J
 
 ## EN
