@@ -1,0 +1,129 @@
+@prefix ex: <http://example.org/statiuni/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:eforieNord a ex:Statiune ;
+    ex:nume "Eforie Nord" ;
+    ex:tara "Romania" ;
+    ex:anInaugurare "1899"^^xsd:integer .
+
+ex:eforieSud a ex:Statiune ;
+    ex:nume "Eforie Sud" ;
+    ex:tara "Romania" ;
+    ex:anInaugurare "1899"^^xsd:integer .
+
+ex:vamaVeche a ex:Statiune ;
+    ex:nume "Vama Veche" ;
+    ex:tara "Romania" ;
+    ex:anInaugurare "1911"^^xsd:integer .
+
+ex:doiMai a ex:Statiune ;
+    ex:nume "2 Mai" ;
+    ex:tara "Romania" ;
+    ex:anInaugurare "1887"^^xsd:integer .
+
+ex:neptun a ex:Statiune ;
+    ex:nume "Neptun" ;
+    ex:tara "Romania" ;
+    ex:anInaugurare "1967"^^xsd:integer .
+
+ex:plajaBelona a ex:Plaja ;
+    ex:nume "Plaja Belona" ;
+    ex:lungime "1.0"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieNord .
+
+ex:plajaAzur a ex:Plaja ;
+    ex:nume "Plaja Azur" ;
+    ex:lungime "0.8"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieNord .
+
+ex:plajaAcapulco a ex:Plaja ;
+    ex:nume "Plaja Acapulco" ;
+    ex:lungime "0.4"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieNord .
+
+ex:plajaStea a ex:Plaja ;
+    ex:nume "Plaja Steaua de Mare" ;
+    ex:lungime "0.5"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieNord .
+
+ex:plajaDebarcader a ex:Plaja ;
+    ex:nume "Plaja Debarcader" ;
+    ex:lungime "0.6"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieNord .
+
+ex:plajaEforieNord a ex:Plaja ;
+    ex:nume "Plaja Eforie Nord" ;
+    ex:lungime "4.0"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieNord .
+
+ex:plajaEforieSud a ex:Plaja ;
+    ex:nume "Plaja Eforie Sud" ;
+    ex:lungime "2.5"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieSud .
+
+ex:plajaGolfulLebedelor a ex:Plaja ;
+    ex:nume "Plaja Golful Lebedelor" ;
+    ex:lungime "0.4"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieSud .
+
+ex:plajaTuzla a ex:Plaja ;
+    ex:nume "Plaja Tuzla" ;
+    ex:lungime "2.0"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:eforieSud .
+
+ex:plajaStuf a ex:Plaja ;
+    ex:nume "Plaja Stuf" ;
+    ex:lungime "0.3"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:vamaVeche .
+
+ex:plajaAmphora a ex:Plaja ;
+    ex:nume "Plaja Amphora" ;
+    ex:lungime "0.3"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:vamaVeche .
+
+ex:plajaExpirat a ex:Plaja ;
+    ex:nume "Plaja Expirat" ;
+    ex:lungime "0.4"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:vamaVeche .
+
+ex:plajaCentrala2Mai a ex:Plaja ;
+    ex:nume "Plaja Centrala 2 Mai" ;
+    ex:lungime "0.8"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:doiMai .
+
+ex:plajaDig a ex:Plaja ;
+    ex:nume "Plaja de la Dig" ;
+    ex:lungime "0.4"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:doiMai .
+
+ex:plajaGolfulPescarilor a ex:Plaja ;
+    ex:nume "Plaja Golful Pescarilor" ;
+    ex:lungime "0.3"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:doiMai .
+
+ex:plajaSteaguri a ex:Plaja ;
+    ex:nume "Plaja Steaguri" ;
+    ex:lungime "0.7"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:neptun .
+
+ex:plajaNeptunOlimp a ex:Plaja ;
+    ex:nume "Plaja Neptun-Olimp" ;
+    ex:lungime "1.5"^^xsd:decimal ;
+    ex:tip "nisipoasa" ;
+    ex:apartineDe ex:neptun .

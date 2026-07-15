@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Stațiuni și Plaje</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        h2 { margin-top: 30px; }
+        input, select { margin: 5px; padding: 5px; }
+        button { padding: 8px 16px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Stațiuni și Plaje - Litoral România</h1>
+
+    <h2>Stațiuni</h2>
+    <button onclick="incarcaStatiuni()">Afișează Stațiuni</button>
+    <table id="tabelStatiuni">
+        <thead>
+            <tr><th>Nume</th><th>Țară</th><th>An Inaugurare</th></tr>
+        </thead>
+        <tbody id="bodyStatiuni"></tbody>
+    </table>
+
+    <h2>Plaje după stațiune</h2>
+    <select id="selectStatiune">
+        <option value="Eforie Nord">Eforie Nord</option>
+        <option value="Eforie Sud">Eforie Sud</option>
+        <option value="Vama Veche">Vama Veche</option>
+        <option value="2 Mai">2 Mai</option>
+        <option value="Neptun">Neptun</option>
+    </select>
+    <button onclick="incarcaPlaje()">Afișează Plaje</button>
+    <table id="tabelPlaje">
+        <thead>
+            <tr><th>Stațiune</th><th>Plajă</th><th>Lungime (km)</th><th>Tip</th></tr>
+        </thead>
+        <tbody id="bodyPlaje"></tbody>
+    </table>
+
+    <h2>Adaugă o plajă nouă</h2>
+    <input type="text" id="numePlaja" placeholder="Nume plajă" />
+    <input type="number" id="lungime" placeholder="Lungime (km)" step="0.1" />
+    <select id="tipPlaja">
+        <option value="nisipoasa">Nisipoasă</option>
+        <option value="stancoasa">Stâncoasă</option>
+    </select>
+    <select id="statiuneNoua">
+        <option value="Eforie Nord">Eforie Nord</option>
+        <option value="Eforie Sud">Eforie Sud</option>
+        <option value="Vama Veche">Vama Veche</option>
+        <option value="2 Mai">2 Mai</option>
+        <option value="Neptun">Neptun</option>
+    </select>
+    <button onclick="adaugaPlaja()">Adaugă Plajă</button>
+    <p id="mesajAdaugare"></p>
+
+    <script>
+        async function incarcaStatiuni() {
+            const resp = await fetch('http://localhost:5000/statiuni');
+            const data = await resp.json();
+            const tbody = document.getElementById('bodyStatiuni');
+            tbody.innerHTML = '';
+            data.results.bindings.forEach(r => {
+                tbody.innerHTML += `<tr>
+                    <td>${r.nume.value}</td>
+                    <td>${r.tara.value}</td>
+                    <td>${r.an.value}</td>
+                </tr>`;
+            });
+        }
+
+        async function incarcaPlaje() {
+            const statiune = document.getElementById('selectStatiune').value;
+            const resp = await fetch(`http://localhost:5000/plaje?statiune=${encodeURIComponent(statiune)}`);
+            const data = await resp.json();
+            const tbody = document.getElementById('bodyPlaje');
+            tbody.innerHTML = '';
+            data.results.bindings.forEach(r => {
+                tbody.innerHTML += `<tr>
+                    <td>${r.numeStatiune.value}</td>
+                    <td>${r.numePlaja.value}</td>
+                    <td>${r.lungime.value}</td>
+                    <td>${r.tip.value}</td>
+                </tr>`;
+            });
+        }
+
+        async function adaugaPlaja() {
+            const numePlaja = document.getElementById('numePlaja').value;
+            const lungime = document.getElementById('lungime').value;
+            const tip = document.getElementById('tipPlaja').value;
+            const numeStatiune = document.getElementById('statiuneNoua').value;
+
+            const resp = await fetch('http://localhost:5000/adauga-plaja', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ numePlaja, lungime, tip, numeStatiune })
+            });
+            const data = await resp.json();
+            if (data.succes) {
+                document.getElementById('mesajAdaugare').textContent = 'Plajă adăugată cu succes!';
+            }
+        }
+    </script>
+</body>
+</html>
